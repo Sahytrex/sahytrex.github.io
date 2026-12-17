@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--mint);
+  --color-primary-foreground: #02061b;
+}
+:root {
+  --mint: #01f9af;
+  --edge: 1px solid #badaff24;
+  font-family: "Manrope Variable", sans-serif;
+  color: #f9f9f6;
+  background: #030719;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+#home {
+  overflow: clip;
+  background: radial-gradient(ellipse 48% 570px at 77% 360px, #08374588, transparent),
+    radial-gradient(ellipse 50% 520px at 50% 660px, #11257850, transparent);
+}
+header, main, footer { width: min(86%, 1240px); margin: auto }
+header, footer, nav, .brand, footer a, .actions, .label { display: flex; align-items: center }
+header, footer { justify-content: space-between; height: 96px; position: relative; z-index: 2 }
+header { border-bottom: var(--edge) }
+.brand { gap: 12px; font-size: 23px; font-weight: 800; letter-spacing: -.055em }
+nav { gap: 40px; position: absolute; left: 50%; transform: translateX(-50%) }
+nav, footer { font-size: 14px; font-weight: 600; color: #c4cbdc }
+nav a:hover, footer a:hover, h1 span, h2 span, .label, .card > svg:first-child { color: var(--mint) }
+.mobile { display: none }
+.glass {
+  background: linear-gradient(130deg,#d6eaff0e,#d0dfff04);
+  border: var(--edge);
+  box-shadow: inset 0 1px #fff1;
+  backdrop-filter: blur(20px);
+}
+.glass:hover:is(a,button) { border-color: #01f9af77; background-color: #95ffdb0b }
+.hero { position: relative; display: grid; align-items: center; min-height: clamp(580px, 47vw, 710px) }
+.intro { position: relative; z-index: 1; width: fit-content }
+.label { gap: 12px; font: 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .14em }
+.label:before { content: ""; width: 26px; height: 2px; background: currentColor }
+h1,h2 { font-weight: 700; letter-spacing: -.065em; line-height: 1.04 }
+h1 { font-size: clamp(66px, 7vw, 105px); margin: 26px 0 }
+p { max-width: 58ch; font-size: 18px; line-height: 1.7; color: #b4bed2 }
+.intro p { max-width: min(39vw, 495px) }
+.actions { flex-wrap: wrap; gap: 14px; margin-top: 34px }
+.field { position: absolute; width: 58%; right: -5%; top: 50%; transform: translateY(-50%) }
+canvas { width: 100%; filter: drop-shadow(0 0 12px #00bfff33) }
+.field button { position: absolute; right: 9%; bottom: 13% }
+section:not(.hero) { padding: 72px 0; border-top: var(--edge) }
+h2 { font-size: clamp(38px, 4vw, 64px); margin: 20px 0 32px }
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px }
+.card { position: relative; text-align: left; border-radius: 22px; padding: 32px; cursor: pointer; color: #b4bed2; transition: .25s }
+.plus { position: absolute; right: 26px; top: 30px }
+strong { display: block; color: white; margin: 40px 0 10px; font-size: 23px; letter-spacing: -.04em }
+.detail { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(92%,480px); padding: 36px; border-radius: 24px; background-color: #071128ed; z-index: 20 }
+#open-source { padding: 6%; border-radius: 24px; background: radial-gradient(ellipse at 95% 100%, #0c706967, transparent 65%), #081329 }
+#about { border: 0 }
+footer { border-top: var(--edge) }
+footer a { gap: 10px }
+@media(max-width: 900px) {
+  .cards { grid-template-columns: 1fr }
+  nav { gap: 18px }
+  .hero h1 { font-size: 7vw }
+  .intro p { font-size: 16px }
+}
+@media(max-width: 760px) {
+  header,main,footer { width: 90% }
+  header { height: 78px; gap: 10px }
+  .brand { font-size: 19px; gap: 8px; margin-right: auto }
+  .brand img { width: 36px }
+  .mobile { display: flex }
+  header > a.glass { padding: 0 13px; height: 40px }
+  nav { display: none }
+  nav.open { display: flex; flex-direction: column; background: #09122a; border: var(--edge); top: 100%; width: 100%; padding: 24px; border-radius: 18px }
+  .hero { padding-top: 54px }
+  .hero h1 { font-size: min(13.3vw, 80px); margin: 20px 0 }
+  .intro p { max-width: 460px }
+  .field { position: relative; width: min(103%,440px); top: auto; right: auto; transform: none; margin: auto }
+  .field button { right: 4%; bottom: 9% }
+  .actions { gap: 9px; margin-top: 24px }
+  .actions a { font-size: 13px; padding: 0 14px; gap: 7px }
+  section:not(.hero) { padding: 48px 0 }
+  #open-source { padding: 32px 20px }
+}
+@media(prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+}
