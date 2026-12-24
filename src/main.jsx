@@ -44,7 +44,7 @@ function App() {
           <p>We build software products, intelligent applications and cloud platforms for teams bringing new ideas to life.</p>
           <div className="actions">
             <Button asChild><a href="#services">Explore services <ArrowDown /></a></Button>
-            <Button variant="outline" asChild><a href="#open-source"><CodeXml /> QR preview</a></Button>
+            <Button variant="outline" asChild><a href="#open-source"><CodeXml /> Open source</a></Button>
           </div>
         </div>
         <Field />
