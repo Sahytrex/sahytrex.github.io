@@ -20,4 +20,4 @@ Edit sections and links in `src/main.jsx`, colors and responsive styles in `src/
 
 Create the public repository `Sahytrex/sahytrex.github.io` without starter files if it doesn't exist. The site assumes the organization domain root. In repository Settings → Pages, choose GitHub Actions as the source. Push the local main branch manually.
 
-The Deploy website workflow builds and publishes `dist/` on pushes to main. You can also run it from Actions. After the workflow completes, check https://sahytrex.github.io/ and confirm the logo, navigation and animation load.
+Pushing commits does not deploy the site. Choose Actions → Deploy website → Run workflow and select main. The workflow builds and publishes `dist/`. After it completes, check https://sahytrex.github.io/ and confirm the logo, navigation and animation load.
