@@ -62,14 +62,17 @@ function App() {
       </section>
       <section id="open-source" className="glass">
         <div>
-          <div className="label">Open source · Preview</div>
+          <div className="label">Open source · Beta</div>
           <h2>@sahytrex<span>/</span>qrcode</h2>
           <p>Generate QR codes, read existing images and convert between PNG and SVG in Node.js or the browser. Check print dimensions at your chosen DPI before sending a design to print.</p>
           <pre className="glass"><code>{`const qr = qrCode({ scale: 12, dpi: 300 })
   .payload("https://github.com/Sahytrex")
 
 const { output, metric } = await qr.svg()`}</code></pre>
-          <p className="release">Version 1.0.0 is in development. The sample files are available now.</p>
+          <div className="actions">
+            <Button asChild><a href="https://sahytrex-demos.vercel.app/modules/qrcode">Try the playground <ArrowUpRight /></a></Button>
+            <Button asChild variant="outline"><a href="https://www.npmjs.com/package/@sahytrex/qrcode">View on npm <ArrowUpRight /></a></Button>
+          </div>
         </div>
         <figure>
           <img src="/sahytrex-qr.svg" width="222" height="222" alt="QR code linking to Sahytrex on GitHub" />
@@ -89,7 +92,7 @@ const { output, metric } = await qr.svg()`}</code></pre>
       <section id="about">
         <div className="label">About Sahytrex</div>
         <h2>Engineering Tomorrow<br/>Through Technology<span>.</span></h2>
-        <p>Sahytrex Technologies is a software company working across product design, engineering and operations. We help businesses turn ideas into digital products, from the first prototype to a production release.</p>
+        <p>Sahytrex Technologies is an independent software project focused on open-source tools and reusable libraries. Each package has a browser playground where you can explore its API before installing it.</p>
       </section>
     </main>
     <footer><Brand /><a href="#home">Back to top <ArrowUp size={16} /></a></footer>
