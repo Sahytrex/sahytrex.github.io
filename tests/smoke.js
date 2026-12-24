@@ -30,6 +30,16 @@ try {
       await page.getByRole("dialog").waitFor()
       await page.keyboard.press("Escape")
     }
+    await page.locator(".intro a[href='#open-source']").click()
+    await page.waitForURL("**/#open-source")
+    assert.equal(await page.locator("figure img").evaluate(img => img.naturalWidth), 444)
+    for (const format of ["svg", "png"]) {
+      const downloading = page.waitForEvent("download")
+      await page.locator("figure a[download][href$='." + format + "']").click()
+      const download = await downloading
+      assert.equal(download.suggestedFilename(), "sahytrex-qr." + format)
+      assert.equal(await download.failure(), null)
+    }
     assert.deepEqual(errors, [])
     assert.equal(await page.locator("body").evaluate(el => el.scrollWidth), width)
     console.log(width, "passed")

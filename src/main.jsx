@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client"
 import { useState } from "react"
-import { ArrowDown, ArrowUpRight, ArrowUp, Menu, X, CodeXml, BrainCircuit, Cloud, Plus } from "lucide-react"
+import { ArrowDown, ArrowUpRight, ArrowUp, Menu, X, CodeXml, BrainCircuit, Cloud, Plus, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Detail } from "@/components/ui/dialog"
 import { Field } from "./Field"
@@ -44,7 +44,7 @@ function App() {
           <p>We build software products, intelligent applications and cloud platforms for teams bringing new ideas to life.</p>
           <div className="actions">
             <Button asChild><a href="#services">Explore services <ArrowDown /></a></Button>
-            <Button variant="outline" asChild><a href="#open-source"><CodeXml /> Open source</a></Button>
+            <Button variant="outline" asChild><a href="#open-source"><CodeXml /> QR preview</a></Button>
           </div>
         </div>
         <Field />
@@ -61,13 +61,30 @@ function App() {
         </div>
       </section>
       <section id="open-source" className="glass">
-        <div className="label">Open source</div>
-        <h2>Building in public<span>.</span></h2>
-        <p>Our first Node.js modules are in development. Each will have its own repository, runnable examples and an independent release cycle under the @sahytrex scope.</p>
-        <div className="actions">
-          <Button asChild><a href="https://github.com/orgs/Sahytrex/repositories">View repositories <ArrowUpRight /></a></Button>
-          <Button asChild variant="outline"><a href="https://www.npmjs.com/org/sahytrex">Visit npm <ArrowUpRight /></a></Button>
+        <div>
+          <div className="label">Open source · Preview</div>
+          <h2>@sahytrex<span>/</span>qrcode</h2>
+          <p>Generate QR codes, read existing images and convert between PNG and SVG in Node.js or the browser. Check print dimensions at your chosen DPI before sending a design to print.</p>
+          <pre className="glass"><code>{`const qr = qrCode({ scale: 12, dpi: 300 })
+  .payload("https://github.com/Sahytrex")
+
+const { output, metric } = await qr.svg()`}</code></pre>
+          <p className="release">Version 1.0.0 is in development. The sample files are available now.</p>
         </div>
+        <figure>
+          <img src="/sahytrex-qr.svg" width="222" height="222" alt="QR code linking to Sahytrex on GitHub" />
+          <figcaption>
+            <a href={github}>Scan to visit Sahytrex on GitHub <ArrowUpRight size={15} /></a>
+            <small>444 × 444 px · 37.6 mm at 300 DPI</small>
+          </figcaption>
+          <div className="actions">
+            {["SVG", "PNG"].map(format =>
+              <Button key={format} asChild variant="outline">
+                <a download href={"/sahytrex-qr." + format.toLowerCase()} aria-label={"Download " + format + " sample"}><Download /> {format}</a>
+              </Button>
+            )}
+          </div>
+        </figure>
       </section>
       <section id="about">
         <div className="label">About Sahytrex</div>

@@ -53,7 +53,37 @@ h2 { font-size: clamp(38px, 4vw, 64px); margin: 20px 0 32px }
 .plus { position: absolute; right: 26px; top: 30px }
 strong { display: block; color: white; margin: 40px 0 10px; font-size: 23px; letter-spacing: -.04em }
 .detail { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(92%,480px); padding: 36px; border-radius: 24px; background-color: #071128ed; z-index: 20 }
-#open-source { padding: 6%; border-radius: 24px; background: radial-gradient(ellipse at 95% 100%, #0c706967, transparent 65%), #081329 }
+#open-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6%;
+  padding: 6%;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 95% 100%, #0c706967, transparent 65%), #081329;
+}
+#open-source h2 { font-size: clamp(25px, 4vw, 56px); margin-bottom: 20px }
+#open-source pre {
+  margin: 24px 0 14px;
+  padding: 18px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: #02061ba6;
+  color: #a8fbe3;
+  font: 14px/1.7 "IBM Plex Mono", monospace;
+}
+.release { font-size: 14px }
+figure { text-align: center }
+figure img { margin: auto; border-radius: 14px }
+figcaption a, figure .actions { display: flex; justify-content: center; align-items: center; margin-top: 18px }
+figcaption a { font-size: 14px; font-weight: 700; gap: 5px }
+figcaption a:hover { color: var(--mint) }
+figcaption small { color: #b4bed2; font: 12px "IBM Plex Mono", monospace }
+@media(max-width: 960px) {
+  #open-source { grid-template-columns: minmax(0,1fr); gap: 32px }
+  #open-source h2 { font-size: clamp(24px, 7.7vw, 44px) }
+  #open-source pre { font-size: clamp(11px, 2.6vw, 14px); white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px }
+}
 #about { border: 0 }
 footer { border-top: var(--edge) }
 footer a { gap: 10px }
